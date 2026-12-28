@@ -1,0 +1,8 @@
+app/build/
+app/web/
+third_party/
+__pycache__/
+# FM-1 flash backups: M-VAVE's firmware and a unit's own keys
+fm1-backups/
+*.fwsc
+fm1-*.bin

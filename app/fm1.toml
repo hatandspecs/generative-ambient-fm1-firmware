@@ -1,0 +1,26 @@
+# fm1-ambient's build settings (third_party/fm1-base/tools/build.py)
+name = "AMBIENT"
+id_prefix = "FM-1_96"          # package identity; check it is unused before any release
+usb_manufacturer = "fm1-ambient"
+usb_product = "AMBIENT FM-1"
+o2 = []
+words = "words.tsv"
+tagline = "a steerable generative ambient instrument"
+repo = "https://github.com/hatandspecs/generative-ambient-fm1-firmware"
+install = "https://github.com/hatandspecs/generative-ambient-fm1-firmware#readme"
+screenshot = "docs/manual/screen-patch.png"
+licence = "GPL-3.0-only"
+credits = "Built on fm1-base and felucca-bsp."
+author = "Donald Natale"
+description = "Generative ambient soundscapes: scales, a flexible arpeggiator, long echoes and reverbs, and 48 patches."
+tags = ["synth"]
+ble = true
+ble_stack = "own"              # fm1-base's own Bluetooth (Optimist's), nothing of JieLi's
+bt_audio = true                # the sound to Bluetooth headphones and speakers
+bt_audio_sim = true            # and its stand-in in the simulator
+mul64_check_skip = ["uECC_vli_mult"]   # pairing's key, once a device, beside 32-bit loads: the fault needs 16-bit ones
+ram_layout = "packed"          # one memory budget: Bluetooth's buffers beside the echo and the reverb
+cpu2 = true                    # half the voices on the second core
+cpu2_fallback = true           # one core if it fails, not a restart
+audio_aside = true             # a late block repeats the last one whole, not torn in the middle
+mirror = true                  # the screen over USB, for tests and screenshots

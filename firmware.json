@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "ambient",
+  "name": "fm1-ambient",
+  "author": "Donald Natale",
+  "license": "GPL-3.0-only",
+  "tagline": "a steerable generative ambient instrument",
+  "description": "Generative ambient soundscapes: scales, a flexible arpeggiator, long echoes and reverbs, and 48 patches.",
+  "tags": ["synth"],
+  "install": "https://github.com/hatandspecs/generative-ambient-fm1-firmware#readme",
+  "source": "https://github.com/hatandspecs/generative-ambient-fm1-firmware",
+  "screenshot": "docs/manual/screen-patch.png",
+  "hardware": {
+    "models": ["FM-1"],
+    "flash": ["856014", "B36014"],
+    "features": ["bluetooth-midi", "bluetooth-audio", "usb-audio-in", "usb-audio-out", "second-core", "velocity", "pressure", "screen-reader", "screen-mirror"]
+  },
+  "credits": "Built on fm1-base and felucca-bsp."
+}
