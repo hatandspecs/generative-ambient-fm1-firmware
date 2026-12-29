@@ -4,7 +4,7 @@
   "kinds": ["synth"],
   "play": "https://hatandspecs.github.io/generative-ambient-fm1-firmware/emu/",
   "cheat": "https://github.com/hatandspecs/generative-ambient-fm1-firmware/releases/latest/download/ambient-manual-letter.pdf",
-  "image": "docs/manual/screen-patch.png",
+  "image": "docs/card.png",
   "color": "#5AC8DC",
   "sounds": "none",
   "verify": "hub-19208c27"
