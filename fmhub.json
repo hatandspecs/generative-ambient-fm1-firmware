@@ -1,6 +1,6 @@
 {
   "what": "Slow, generative ambient soundscapes for meditation and quiet listening. It plays by itself while you steer: 48 patches, 23 modes, 13 note patterns, two filters, echo, long reverbs and binaural beats. Sound through the speaker, headphones, USB or Bluetooth.",
-  "author": "Donald Natale",
+  "author": "hatandspecs",
   "kinds": ["synth"],
   "play": "https://hatandspecs.github.io/generative-ambient-fm1-firmware/emu/",
   "cheat": "https://github.com/hatandspecs/generative-ambient-fm1-firmware/releases/latest/download/ambient-manual-letter.pdf",
