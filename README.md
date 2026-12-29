@@ -10,6 +10,8 @@ recorded clips and more details on how the firmware was made and how it works.
 
 **[Play it in a browser](https://hatandspecs.github.io/generative-ambient-fm1-firmware/)**, without an FM-1.
 
+**[See it on The Firmware Hub](https://thefirmwarehub.com/firmware/ambient/)**, which can also install it from Chrome or Edge.
+
 ![The FM-1's panel, with this firmware's name for each control and the printed label in brackets](docs/manual/panel.svg)
 
 - **Mood** selects the musical scale: 23 modes, and notes of the scale that can be hidden.
@@ -70,6 +72,12 @@ firmware. Its [step-by-step guide](https://jvitkauskas.github.io/m-apps/flasher/
 | The write did not finish | Leave it on and connected, and write again. What is already right is skipped |
 | A dark screen, or it restarts over and over | Switch it off, hold REC, switch it on, then restore the backup |
 | Loud noise in download mode, with nothing being written | Volume down, then switch it off and on |
+
+## Load it from The Firmware Hub
+
+[Ambient's page on The Firmware Hub](https://thefirmwarehub.com/firmware/ambient/) installs the released file from Chrome or Edge, with no
+app to install. Make the full backup with M-Flasher first (steps 1 to 4 above). This installer has been used with the test FM-1 to load
+another firmware over AMBIENT, but not to load AMBIENT itself.
 
 ## Load it with the scripts (Linux)
 
