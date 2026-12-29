@@ -4,6 +4,7 @@
 set -e
 cd "$(dirname "$0")/.."
 B=third_party/fm1-base O=app/build/site R=https://github.com/hatandspecs/generative-ambient-fm1-firmware
+mkdir -p app/build
 nice -n 15 python3 $B/tools/build.py app --web >app/build/web.log 2>&1 || { tail -20 app/build/web.log; exit 1; }
 python3 tools/web_page.py
 rm -rf $O && mkdir -p $O/licenses
