@@ -6,5 +6,6 @@
   "cheat": "https://github.com/hatandspecs/generative-ambient-fm1-firmware/releases/latest/download/ambient-manual-letter.pdf",
   "image": "docs/manual/screen-patch.png",
   "color": "#5AC8DC",
-  "sounds": "none"
+  "sounds": "none",
+  "verify": "hub-19208c27"
 }
