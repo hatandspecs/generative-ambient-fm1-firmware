@@ -1,5 +1,7 @@
 # Generative ambient firmware for the M-VAVE FM-1
 
+<p align="center"><img src="docs/card.png" width="360" alt="A night scene in indigo, blue and violet: an aurora above dark hills, and an amber moon with a ring around it reflected in still water. The word AMBIENT is at the bottom."></p>
+
 Custom firmware that turns the M-VAVE FM-1 into an instrument for slow, generative ambient sound. It plays by itself and is steered
 by hand while it plays. On the FM-1's screen it is called AMBIENT.
 
