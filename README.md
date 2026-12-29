@@ -146,7 +146,7 @@ From version 0.1.1 on, GitHub builds the released package from the tagged source
 that a downloaded package is that build:
 
 ```
-gh attestation verify ambient-0.1.1.fwsc --repo hatandspecs/generative-ambient-fm1-firmware
+gh attestation verify ambient-0.1.1.fwsc --repo hatandspecs/generative-ambient-fm1-firmware --signer-repo zvenson/fm1-build
 ```
 
 | Directory | Holds |
