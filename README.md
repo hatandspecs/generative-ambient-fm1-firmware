@@ -6,6 +6,8 @@ by hand while it plays. On the FM-1's screen it is called AMBIENT.
 **[Read the article, with sound samples](https://hatandspecs.github.io/hamradio/articles/fm1-ambient-firmware-2026-12/).** It has six
 recorded clips and more details on how the firmware was made and how it works.
 
+**[Play it in a browser](https://hatandspecs.github.io/generative-ambient-fm1-firmware/)**, without an FM-1.
+
 ![The FM-1's panel, with this firmware's name for each control and the printed label in brackets](docs/manual/panel.svg)
 
 - **Mood** selects the musical scale: 23 modes, and notes of the scale that can be hidden.
@@ -16,7 +18,7 @@ recorded clips and more details on how the firmware was made and how it works.
 
 ![Six screens on the patch CHROME 8: Space, Mood and Tone above; Generator, Filter page 1 and Filter page 2 below](docs/manual/screens.png)
 
-*The five views, with both pages of Filter. Each has its own button, and Knobs 1 to 4 set the four values at the bottom of the screen. Dots are the
+*The five views, with both pages of Filter. A view's name shows at the top for a moment, then the patch's. Each view has its own button, and Knobs 1 to 4 set the four values at the bottom of the screen. Dots are the
 voices, placed by octave. In Filter, the curve shows which frequencies pass.*
 
 **[Read the user manual](docs/manual.md).** It starts with a two-minute quick start and describes every control and patch.
@@ -39,7 +41,7 @@ This replaces the factory firmware, FM engine included. A backup made first brin
 firmware. Its [step-by-step guide](https://jvitkauskas.github.io/m-apps/flasher/guide/) has more detail on each step.
 
 1. **Get the firmware.** Download the `.fwsc` file from this repository's
-   [Releases](https://github.com/hatandspecs/generative-ambient-fm1-firmware/releases), or build it (below).
+   [latest release](https://github.com/hatandspecs/generative-ambient-fm1-firmware/releases/latest), or build it (below).
 2. **Install M-Flasher** from its [download page](https://jvitkauskas.github.io/m-apps/flasher/).
 3. **Connect.** Switch the FM-1 on, connect it, start M-Flasher and click **DOWNLOAD MODE**. If it offers to install m-bootloader now,
    answer **No** until the backup is made.
@@ -121,7 +123,7 @@ tools/fm1.sh --restore --keep-bootloader
 
 ## Build it
 
-On Linux x86-64, with Python 3 and Pillow. `tools/install_tools.sh` fetches the rest on Fedora. On other distributions, this fetches the same
+On Linux x86-64, with Python 3, Pillow and FriBiDi (`libfribidi0` on Debian and Ubuntu). `tools/install_tools.sh` fetches the rest on Fedora. On other distributions, this fetches the same
 base and compilers:
 
 ```
@@ -134,10 +136,17 @@ Build the package, `app/build/ambient.fwsc`:
 tools/device.sh
 ```
 
-Or play it in a browser, without an FM-1, at <http://127.0.0.1:8096/>:
+Or run the browser version from this source, at <http://127.0.0.1:8096/>:
 
 ```
 tools/play.sh
+```
+
+From version 0.1.1 on, GitHub builds the released package from the tagged source and signs a record of it. With GitHub's `gh` tool, this checks
+that a downloaded package is that build:
+
+```
+gh attestation verify ambient-0.1.1.fwsc --repo hatandspecs/generative-ambient-fm1-firmware
 ```
 
 | Directory | Holds |

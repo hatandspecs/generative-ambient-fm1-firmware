@@ -1,6 +1,7 @@
 # fm1-ambient's build settings (third_party/fm1-base/tools/build.py)
 name = "AMBIENT"
-id_prefix = "FM-1_96"          # package identity; check it is unused before any release
+title = "AMBIENT"
+id_prefix = "FM-1_95"          # package identity, then XXYYZZ: free on thefirmwarehub.com for 0 to 3 (96 is HADAL-1's at 1.0.0)
 usb_manufacturer = "fm1-ambient"
 usb_product = "AMBIENT FM-1"
 o2 = []

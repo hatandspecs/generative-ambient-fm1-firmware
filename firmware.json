@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "ambient",
-  "name": "fm1-ambient",
+  "name": "AMBIENT",
   "author": "Donald Natale",
   "license": "GPL-3.0-only",
   "tagline": "a steerable generative ambient instrument",

@@ -1,0 +1,19 @@
+# A version tag builds the package from this source on GitHub, signs it and makes the release, by the Firmware Hub's shared
+# workflow (https://github.com/zvenson/fm1-build). The manual and the licenses are added to the release afterwards.
+name: release
+on:
+  push:
+    tags: ["v*"]
+jobs:
+  build:
+    if: github.repository == 'hatandspecs/generative-ambient-fm1-firmware'
+    uses: zvenson/fm1-build/.github/workflows/build.yml@v1
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    with:
+      # Pillow draws the letters of the screen: this version, or the package differs from the one tested. It needs FriBiDi
+      build: sudo apt-get update && sudo apt-get install -y libfribidi0 && python3 -m pip install Pillow==13.0.0 && tools/setup.sh && tools/device_setup.sh && tools/device.sh --release "${GITHUB_REF_NAME#v}"
+      packages: app/build/ambient-*.fwsc
+      sdk: false

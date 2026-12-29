@@ -856,7 +856,7 @@ static void voices_finish(uint32_t there, int on, float *l, float *r)
 #include "space.h"
 
 /* --------------------------------------------------------------- render --- */
-/* a heart: a low sine at the chord's root, 44 to 87 Hz, the same in both ears, with a little blood flow on each beat */
+/* a heart: a low sine at the chord's root, C2 to B2 (65 to 123 Hz: below, headphones lose it), the same in both ears, with a little blood flow on each beat */
 static void heart_run(float *l, float *r)
 {
     static float env, flow, speed;
@@ -877,7 +877,7 @@ static void heart_run(float *l, float *r)
     {
         float t = 0.916f - eng.heart_left, to = t < 0.02f ? t / 0.02f : fm_expf(-(t - 0.02f) * 6.0f);
         float d = (to * want - env) / (float)CTL;
-        inc = 440.0f * fm_exp2f(((n < 5.0f ? n + 36.0f : n + 24.0f) - 69.0f) / 12.0f) / SR;
+        inc = 440.0f * fm_exp2f((n + 36.0f - 69.0f) / 12.0f) / SR;
         for (i = 0; i < CTL; i++) {
             float x;
             env += d;

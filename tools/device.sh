@@ -7,7 +7,10 @@ set -e
 cd "$(dirname "$0")/../third_party/fm1-base"
 LOG=../../app/build/device.log
 mkdir -p ../../app/build
-systemd-run --user --scope -q -p MemoryMax=1200M -p MemorySwapMax=200M nice -n 15 \
+unset JIELI_TOOLCHAIN                        # the pinned compiler, so that every build of a version is the same (GitHub's workflow sets its own)
+LIMIT="systemd-run --user --scope -q -p MemoryMax=1200M -p MemorySwapMax=200M"
+$LIMIT true 2>/dev/null || LIMIT=            # (no user session: a container, or GitHub's build)
+$LIMIT nice -n 15 \
     python3 tools/build.py ../../app --sdk "$PWD/.toolchain/ac79-files" "$@" >"$LOG" 2>&1 || { tail -20 "$LOG"; exit 1; }
 grep -E '^  (ok|FAIL)|^package' "$LOG"
 if grep -q '64-bit multiplies inlined beside loads' "$LOG"; then
